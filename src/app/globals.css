@@ -1,0 +1,250 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans-value);
+  --font-mono: var(--font-geist-mono);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  /* Masterpiece custom colors */
+  --color-mp-primary: #F5A623;
+  --color-mp-primary-light: #FDBA4A;
+  --color-mp-sub: #FDE68A;
+  --color-mp-bg: #FFFBF2;
+  --color-mp-bg-warm: #FFF8E7;
+  --color-mp-text: #1A1A1A;
+  --color-mp-text-muted: #6B7280;
+  --color-mp-gold: #D4A012;
+  --color-mp-gold-light: #F5D060;
+  --color-mp-border: #F5A623;
+  --color-mp-border-light: #FDE68A;
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #FFFBF2;
+  --foreground: #1A1A1A;
+  --card: #FFFFFF;
+  --card-foreground: #1A1A1A;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A1A1A;
+  --primary: #F5A623;
+  --primary-foreground: #FFFFFF;
+  --secondary: #FFF8E7;
+  --secondary-foreground: #1A1A1A;
+  --muted: #F9F5EB;
+  --muted-foreground: #6B7280;
+  --accent: #FDE68A;
+  --accent-foreground: #1A1A1A;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #E8DFD0;
+  --input: #E8DFD0;
+  --ring: #F5A623;
+  --chart-1: #F5A623;
+  --chart-2: #D4A012;
+  --chart-3: #FDE68A;
+  --chart-4: #B8860B;
+  --chart-5: #FFD700;
+  --sidebar: #FFF8E7;
+  --sidebar-foreground: #1A1A1A;
+  --sidebar-primary: #F5A623;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #FDE68A;
+  --sidebar-accent-foreground: #1A1A1A;
+  --sidebar-border: #E8DFD0;
+  --sidebar-ring: #F5A623;
+  --font-sans-value: "Noto Sans JP", "Geist", sans-serif;
+}
+
+.dark {
+  --background: #1A1510;
+  --foreground: #F5F0E8;
+  --card: #252018;
+  --card-foreground: #F5F0E8;
+  --popover: #252018;
+  --popover-foreground: #F5F0E8;
+  --primary: #F5A623;
+  --primary-foreground: #1A1510;
+  --secondary: #302A1E;
+  --secondary-foreground: #F5F0E8;
+  --muted: #302A1E;
+  --muted-foreground: #A09888;
+  --accent: #3D3520;
+  --accent-foreground: #F5F0E8;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: #3D3520;
+  --input: #3D3520;
+  --ring: #F5A623;
+  --chart-1: #F5A623;
+  --chart-2: #D4A012;
+  --chart-3: #FDE68A;
+  --chart-4: #B8860B;
+  --chart-5: #FFD700;
+  --sidebar: #252018;
+  --sidebar-foreground: #F5F0E8;
+  --sidebar-primary: #F5A623;
+  --sidebar-primary-foreground: #1A1510;
+  --sidebar-accent: #3D3520;
+  --sidebar-accent-foreground: #F5F0E8;
+  --sidebar-border: #3D3520;
+  --sidebar-ring: #F5A623;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4A012;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F5A623;
+}
+
+/* Reader optimized typography */
+.reader-body {
+  font-feature-settings: "palt" 1;
+  line-height: 2;
+  letter-spacing: 0.05em;
+  word-break: break-all;
+  overflow-wrap: break-word;
+}
+
+/* Gold text (static, no animation) */
+.gold-shimmer {
+  background: linear-gradient(90deg,
+      #F5A623 0%,
+      #FFD700 50%,
+      #F5A623 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Hero gradient */
+.hero-gradient {
+  background: linear-gradient(135deg,
+      #FFFBF2 0%,
+      #FFF8E7 30%,
+      #FDE68A33 60%,
+      #FFFBF2 100%);
+}
+
+/* ============================================
+   縦書きコンテナ
+   ============================================ */
+.tategumi {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  overflow-x: auto;
+  overflow-y: hidden;
+  height: calc(100vh - 220px);
+  max-width: 100%;
+  line-height: 2.2;
+  font-family: 'Hiragino Mincho ProN', 'Noto Serif JP', serif;
+  font-size: 16px;
+  color: #1A1A1A;
+  word-break: normal;
+  overflow-wrap: normal;
+  line-break: strict;
+  padding: 24px 32px;
+  font-feature-settings: "palt" 1;
+  letter-spacing: 0.05em;
+}
+
+/* 縦中横 */
+.tategumi .tcy {
+  text-combine-upright: all;
+}
+
+/* ぶら下げ */
+.tategumi .burasage {
+  hanging-punctuation: allow-end;
+}
+
+/* ルビ（縦書き時は右側に表示） */
+.tategumi ruby rt {
+  font-size: 0.5em;
+}
+
+/* 傍点（縦書き時は右側に表示） */
+.tategumi [style*="text-emphasis"] {
+  text-emphasis-position: over right;
+  -webkit-text-emphasis-position: over right;
+}
+
+/* 縦書きスクロールバー */
+.tategumi::-webkit-scrollbar {
+  height: 6px;
+}
+
+.tategumi::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tategumi::-webkit-scrollbar-thumb {
+  background: #D4A012;
+  border-radius: 3px;
+}
+
+.tategumi::-webkit-scrollbar-thumb:hover {
+  background: #F5A623;
+}
